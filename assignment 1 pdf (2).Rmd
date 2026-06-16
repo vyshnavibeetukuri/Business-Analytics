@@ -1,0 +1,46 @@
+---
+title: "Assignment 1"
+author: "VYSHNAVI BEETUKURI"
+date: "2023-02-17"
+output:
+  word_document: default
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+#1.With the command install.packages(), install the ISLR Library 
+
+
+#2.Using the ISLR Library and locating the dataset with the summary and number of  carseats 
+```{r}
+library(ISLR)
+summary(Carseats)
+nrow(Carseats)
+```
+#determining the advertising attribute's maximum value
+```{r}
+max(Carseats$Advertising)
+```
+#The IQR of the price attribute is calculated
+```{r}
+IQR(Carseats$Price)
+```
+#scatterplot and correlation of sales and prices
+```{r}
+library(ggplot2)
+ggplot(Carseats) + 
+  aes(
+    x = Sales,
+    y = Price
+   ) +
+    geom_point(shape = "circle" , size = 1.4, colour = "#112446") +
+    theme_minimal()
+#It is negatively sloping and shows a negative correlation since the points travel in the opposite direction
+```
+
+```{r}
+cor(Carseats$Sales, Carseats$Price)
+#Negative correlation between sales and prices 
+```
+
+
